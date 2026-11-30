@@ -75,6 +75,12 @@ Expect("Restores 4 mana every 5 sec. for 2 min.",
     "4 mana=mana | 2 min=duration")
 Expect("Tiempo de reutilización: 2 min", "")
 Expect("Cooldown: 5 min", "")
+Expect("Restores 2,065 health over 30 sec. (1 Sec Cooldown)",
+    "2,065 health=health | 30 sec=duration")
+Expect("Restaura 50 p. de salud durante 10 s. (1 s de reutilización)",
+    "50 p. de salud=health | 10 s=duration")
+Expect("Increases Agility by 10 for 10 sec, reducing the cooldown of Sprint.",
+    "Agility by 10=agility | 10 sec=duration")
 Expect("Nivel 45", "")
 Expect("|cff00ff00Usar: Restaura 1.000 p. de salud durante 24 s.|r",
     "1.000 p. de salud=health | 24 s=duration")

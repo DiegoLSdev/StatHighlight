@@ -287,7 +287,8 @@ local TIME_UNITS = {
 -- not a duration: "5 p. de maná cada 5 s", "every 5 sec".
 local INTERVAL_WORDS = MakeSet({ "cada", "every", "per", "por" })
 
--- If one of these appears shortly before, it is a cooldown.
+-- If one of these appears shortly before (or right after the time), it is a
+-- cooldown.
 local COOLDOWN_WORDS = { "reutilización", "reutilizacion", "recarga", "cooldown" }
 
 -- Words that join two stats: "aguante y espíritu", "Stamina and Spirit".
@@ -648,8 +649,15 @@ local function FindDurationSpans(text, lowerText, taken)
             local lastWord = string.match(before, "([%a\128-\255]+)%s*$")
             local skip = lastWord and INTERVAL_WORDS[lastWord]
             if not skip then
+                -- Cooldown word shortly before ("Cooldown: 5 min") or right
+                -- after the time ("(1 Sec Cooldown)", "(1 s de reutilización)").
+                local after = string.sub(lowerText, finish + 1, finish + 25)
+                after = string.match(after, "^%s*de%s+(.*)") or string.match(after, "^%s*(.*)")
                 for _, w in ipairs(COOLDOWN_WORDS) do
-                    if string.find(before, w, 1, true) then skip = true break end
+                    if string.find(before, w, 1, true)
+                        or string.sub(after, 1, #w) == w then
+                        skip = true break
+                    end
                 end
             end
             if not skip then

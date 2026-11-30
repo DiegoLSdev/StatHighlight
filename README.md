@@ -1,5 +1,9 @@
 # StatHighlight
 
+<p align="center">
+  <img src="images/banner.png" alt="The same food tooltip without and with StatHighlight: health amount in gold, durations in light purple and Attack Power in its own color" width="100%">
+</p>
+
 An addon for **WoW Forever** (1.60.1, Interface 16001) that highlights the name of a stat, its amount and the duration of the effect in item tooltips: consumables (food, potions, elixirs, scrolls…) and items that are thrown into a bonfire or have a "Use:" effect. It does not change items or abilities.
 
 > Example: *"Restores 530 health … you gain 6 Stamina and Spirit for 15 min"*
