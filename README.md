@@ -96,6 +96,17 @@ Hover over any option to see an explanation. Options are saved between sessions 
 - Options saved between sessions.
 - Debug mode: `/shl debug`.
 
+## Feedback and contributing
+
+StatHighlight is still young, and feedback from players helps a lot:
+
+- 🐞 **Found a bug?** Open a [bug report](../../issues/new?template=bug_report.yml) and include the `/shl debug` output and a screenshot of the tooltip.
+- 💡 **Have an idea?** Open a [feature request](../../issues/new?template=feature_request.yml).
+- 🌍 **Play in another language?** Help [translate it](../../issues/new?template=translation.yml), no coding needed.
+- 🔔 **Want to test new versions?** Click **Watch → Custom → Releases**.
+
+Want to write code? Read [CONTRIBUTING.md](CONTRIBUTING.md). Issues in English or Spanish are welcome.
+
 ## Releasing a version (maintenance)
 
 1. Update `## Version:` in `StatHighlight.toc` and the *Changelog* section.
